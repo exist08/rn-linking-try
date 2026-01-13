@@ -1,28 +1,48 @@
-/**
- * Sample React Native App
- * https://github.com/facebook/react-native
- *
- * @format
- */
+import React from 'react'
+import { GestureHandlerRootView } from 'react-native-gesture-handler'
+import { NavigationContainer } from '@react-navigation/native'
+import { createNativeStackNavigator } from '@react-navigation/native-stack'
+import SplashScreen from './src/screens/SplashScreen'
+import BottomTabs from './src/screens/BottomTabs'
+import EditProfile from './src/screens/EditProfile'
+import 'react-native-gesture-handler'
+import 'react-native-reanimated'
+import PostDetail from './src/screens/PostDetail'
 
-import { NewAppScreen } from '@react-native/new-app-screen';
-import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
-
-function App() {
-  const isDarkMode = useColorScheme() === 'dark';
-
-  return (
-    <View style={styles.container}>
-      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <NewAppScreen templateFileName="App.tsx" />
-    </View>
-  );
+const linking = {
+  prefixes: ['linkapp://'],
+  config: {
+    screens: {
+      Splash: 'splash',
+      EditProfile: 'editprofile',
+      BottomTabs: {
+        path: '',
+        screens: {
+          Home: 'home',
+          Profile: 'profile',
+        },
+      },
+      PostDetail: 'post/:id',
+    },
+  },
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-});
 
-export default App;
+const Stack = createNativeStackNavigator()
+
+const App = () => {
+  return (
+    <GestureHandlerRootView style={{ flex: 1 }}>
+      <NavigationContainer linking={linking}>
+        <Stack.Navigator screenOptions={{ headerShown: false }}>
+          <Stack.Screen name="Splash" component={SplashScreen} />
+          <Stack.Screen name="BottomTabs" component={BottomTabs} />
+          <Stack.Screen name="EditProfile" component={EditProfile} />
+          <Stack.Screen name="PostDetail" component={PostDetail} />
+        </Stack.Navigator>
+      </NavigationContainer>
+    </GestureHandlerRootView>
+  )
+}
+
+export default App
